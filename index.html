@@ -305,7 +305,7 @@ function render(){
  [...SH,...DEC,...BLD].forEach(b=>{drawStructure(b,SH.includes(b));
   if(b.t){cx.fillStyle=nearB===b?'#f5b301':'#f5b30088';cx.beginPath();cx.arc(b.x+b.w/2,b.y+b.h+14,nearB===b?8:5,0,7);cx.fill()}});
  const drawTower=(b)=>{
-  const x=b.x,y=b.y,w=b.w,h=b.h,dx=Math.max(8,Math.min(18,w*.12)),lift=Math.max(34,Math.min(170,(b.ht||90)*.48));
+  const x=b.x,y=b.y,w=b.w,h=b.h,dx=Math.max(8,Math.min(18,w*.12)),dy=Math.max(6,Math.min(14,h*.06)),lift=Math.max(80,Math.min(260,(b.ht||90)*.72));
   const top=y-lift, floors=Math.max(3,Math.min(12,Math.round((b.ht||90)/28)));
   cx.save();
   cx.fillStyle='#0008';cx.beginPath();cx.moveTo(x+8,y+h-3);cx.lineTo(x+w+dx+20,y+h-3);cx.lineTo(x+w+dx+20,y+h+dy+12);cx.lineTo(x+8,y+h+dy+12);cx.closePath();cx.fill();
