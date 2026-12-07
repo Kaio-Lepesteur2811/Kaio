@@ -304,6 +304,30 @@ function render(){
  };
  [...SH,...DEC,...BLD].forEach(b=>{drawStructure(b,SH.includes(b));
   if(b.t){cx.fillStyle=nearB===b?'#f5b301':'#f5b30088';cx.beginPath();cx.arc(b.x+b.w/2,b.y+b.h+14,nearB===b?8:5,0,7);cx.fill()}});
+ const drawTower=(b)=>{
+  const x=b.x,y=b.y,w=b.w,h=b.h,dx=Math.max(8,Math.min(18,w*.12)),lift=Math.max(34,Math.min(170,(b.ht||90)*.48));
+  const top=y-lift, floors=Math.max(3,Math.min(12,Math.round((b.ht||90)/28)));
+  cx.save();
+  cx.fillStyle='#0008';cx.beginPath();cx.moveTo(x+8,y+h-3);cx.lineTo(x+w+dx+20,y+h-3);cx.lineTo(x+w+dx+20,y+h+dy+12);cx.lineTo(x+8,y+h+dy+12);cx.closePath();cx.fill();
+  cx.fillStyle='#303943';cx.beginPath();cx.moveTo(x+w,top);cx.lineTo(x+w+dx,top+8);cx.lineTo(x+w+dx,y+h+dy);cx.lineTo(x+w,y+h);cx.closePath();cx.fill();
+  cx.fillStyle=b.c||'#71808d';cx.beginPath();cx.moveTo(x,top);cx.lineTo(x+w,top);cx.lineTo(x+w,y+h);cx.lineTo(x,y+h);cx.closePath();cx.fill();
+  cx.fillStyle='#aeb8c2';cx.fillRect(x+3,top+3,w-6,5);
+  cx.fillStyle='#46515d';cx.beginPath();cx.moveTo(x+w,top);cx.lineTo(x+w+dx,top+8);cx.lineTo(x+w+dx,top+18);cx.lineTo(x+w,top+10);cx.closePath();cx.fill();
+  for(let f=0;f<floors;f++){
+   const yy=top+14+f*((lift+h-20)/floors),ww=Math.max(4,(w-16)/Math.max(2,Math.floor(w/16)));
+   for(let c=0;c<Math.max(2,Math.floor(w/16));c++){
+    const wx=x+8+c*((w-16)/Math.max(1,Math.floor(w/16)));
+    cx.fillStyle=f%4===0?'#d8e7ed':'#8fc1d2';cx.fillRect(wx,yy,ww*.58,Math.max(4,Math.min(7,(lift+h)/floors*.35)));
+    cx.fillStyle='#26333d';cx.fillRect(wx-1,yy-1,ww*.58+2,1);
+   }
+   cx.strokeStyle='#ffffff20';cx.lineWidth=1;cx.beginPath();cx.moveTo(x+2,yy+9);cx.lineTo(x+w-2,yy+9);cx.stroke();
+  }
+  cx.fillStyle='#252d35';cx.fillRect(x-3,top-5,w+6,7);
+  cx.fillStyle='#f5b301';cx.fillRect(x+w*.38,top-12,w*.24,4);
+  if(b.n){cx.font='bold 8px sans-serif';cx.textAlign='center';const label=b.n.length>18?b.n.slice(0,17)+'…':b.n;cx.fillStyle='#10151dcc';cx.fillRect(x+w/2-35,top-27,70,11);cx.fillStyle='#fff';cx.fillText(label,x+w/2,top-19)}
+  cx.restore();
+ };
+ FAR.forEach(b=>{if(b.cls==='t')drawTower(b);else drawStructure(b,true)});
  cx.font='26px serif';COPS.forEach(c=>cx.fillText('👮',c.x,c.y+9));
  if(!(P.imm>0&&((T*8)|0)%2))cx.fillText(car().e,P.x,P.y+10),cx.font='bold 11px sans-serif',cx.fillStyle='#fff',cx.fillText(S.n,P.x,P.y-16);
  cx.restore();
